@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Codebasics — Free Micro-Courses in AI, Data Science & ML</title>
+    <meta name="description"
+        content="Free 1-2 week micro-courses co-created with Meta, Google, Amazon, Microsoft, OpenAI and more. Hands-on projects, free co-branded certifications, and community mentorship.">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#ffffff">
+
+    <style>
+        :root {
+            --blue: #007BFF;
+            --yellow: #FFD700;
+            --muted: #6b7280;
+            --light-blue: #EAF4FF;
+            --card-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+            --glass: rgba(255, 255, 255, 0.85);
+            --radius: 16px;
+            --max-width: 1200px;
+            --container-padding: 24px;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+        }
+
+        /* Reset & Base */
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            background: #fff;
+            color: #0f172a
+        }
+
+        a {
+            color: var(--blue);
+            text-decoration: none
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block
+        }
+
+        /* Sticky Header + Announcement */
+        .announcement {
+            background: var(--yellow);
+            color: #07203a;
+            padding: 10px 0;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: 0 2px 0 rgba(0, 0, 0, 0.02);
+            font-size: 14px;
+        }
+
+        header.nav {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: white;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.04);
+            backdrop-filter: blur(4px);
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+        }
+
+        .nav-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px var(--container-padding)
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px
+        }
+
+        .logo img {
+            width: 140px
+        }
+
+        nav ul {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            list-style: none;
+            margin: 0;
+            padding: 0
+        }
+
+        nav a {
+            font-weight: 600;
+            color: #0f172a
+        }
+
+        .nav-cta {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        .btn {
+            padding: 10px 16px;
+            border-radius: 12px;
+            border: 0;
+            font-weight: 700;
+            cursor: pointer
+        }
+
+        .btn-outline {
+            background: white;
+            border: 1px solid rgba(0, 123, 255, 0.14);
+            color: var(--blue)
+        }
+
+        .btn-primary {
+            background: var(--blue);
+            color: white
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(180deg, #F5FBFF 0%, #FFFFFF 60%);
+            padding: 72px 0 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--container-padding);
+            display: grid;
+            grid-template-columns: 1fr 420px;
+            gap: 40px;
+            align-items: center
+        }
+
+        .hero-kicker {
+            display: inline-block;
+            font-weight: 800;
+            font-size: 20px;
+            color: #0f172a;
+            margin-bottom: 8px
+        }
+
+        .hero-title {
+            font-size: 56px;
+            line-height: 1.02;
+            margin: 0 0 12px;
+            font-weight: 800
+        }
+
+        .hero-title .underline {
+            display: inline-block;
+            position: relative;
+            padding-bottom: 6px
+        }
+
+        .hero-title .underline:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 20%;
+            bottom: 0;
+            height: 10px;
+            background: var(--yellow);
+            border-radius: 6px;
+            transform-origin: left;
+            z-index: -1
+        }
+
+        .hero-sub {
+            font-size: 18px;
+            color: var(--muted);
+            max-width: 720px;
+            margin-bottom: 20px
+        }
+
+        .stats {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            margin: 18px 0
+        }
+
+        .stat {
+            background: rgba(234, 244, 255, 0.9);
+            padding: 12px 18px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--card-shadow)
+        }
+
+        .stat strong {
+            display: block;
+            font-size: 18px
+        }
+
+        .cta-row {
+            display: flex;
+            gap: 12px;
+            align-items: center
+        }
+
+        .hero-card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(250, 252, 255, 0.75));
+            border-radius: 20px;
+            padding: 18px;
+            box-shadow: var(--card-shadow);
+            text-align: center
+        }
+
+        .hero-illustration {
+            width: 100%;
+            height: 320px;
+            display: flex;
+            align-items: end;
+            justify-content: center
+        }
+
+        /* Courses */
+        section {
+            padding: 64px 0
+        }
+
+        .section-head {
+            text-align: center;
+            margin-bottom: 28px
+        }
+
+        .section-head h2 {
+            font-size: 40px;
+            margin: 0;
+            font-weight: 800;
+            display: inline-block
+        }
+
+        .section-head h2:after {
+            content: '';
+            display: block;
+            margin: 10px auto 0;
+            width: 140px;
+            height: 8px;
+            background: var(--yellow);
+            border-radius: 6px
+        }
+
+        .grid {
+            display: grid;
+            gap: 20px
+        }
+
+        .courses-grid {
+            grid-template-columns: repeat(3, 1fr)
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 14px;
+            padding: 14px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden
+        }
+
+        .course-thumb {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            height: 171px
+        }
+
+        .course-thumb .play {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.6);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            color: white
+        }
+
+        .badge-free {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: rgba(0, 123, 255, 0.1);
+            color: var(--blue);
+            padding: 6px 10px;
+            border-radius: 10px;
+            font-weight: 700
+        }
+
+        .course-body {
+            padding: 12px 2px;
+            flex: 1;
+            display: flex;
+            flex-direction: column
+        }
+
+        .course-title {
+            font-weight: 800;
+            margin: 6px 0 8px
+        }
+
+        .meta {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            color: var(--muted);
+            font-size: 14px
+        }
+
+        .partner-logos {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            margin-top: 8px
+        }
+
+        .enroll {
+            margin-top: 12px
+        }
+
+        /* Benefits */
+        .benefits {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px
+        }
+
+        .benefit {
+            background: white;
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: var(--card-shadow);
+            text-align: center
+        }
+
+        /* Testimonials */
+        .testimonials {
+            display: flex;
+            gap: 18px;
+            align-items: center
+        }
+
+        .testimonial {
+            background: white;
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: var(--card-shadow);
+            flex: 1
+        }
+
+        .stars {
+            color: #f6b756
+        }
+
+        /* CTA Footer */
+        .cta-footer {
+            background: var(--yellow);
+            padding: 28px;
+            border-radius: 18px;
+            margin-top: 28px
+        }
+
+        .cta-footer .cta-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 var(--container-padding);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px
+        }
+
+        footer.site {
+            padding: 28px 0;
+            color: #0f172a
+        }
+
+        footer .footer-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 var(--container-padding);
+            display: flex;
+            justify-content: space-between;
+            gap: 20px
+        }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: all 520ms cubic-bezier(.2, .9, .3, 1)
+        }
+
+        .in-view {
+            opacity: 1;
+            transform: none
+        }
+
+        /* Responsive */
+        @media (max-width:1000px) {
+            .hero .container {
+                grid-template-columns: 1fr 360px
+            }
+
+            .courses-grid {
+                grid-template-columns: repeat(2, 1fr)
+            }
+
+            .benefits {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media (max-width:720px) {
+            .nav-inner {
+                padding: 10px
+            }
+
+            nav ul {
+                display: none
+            }
+
+            .hero .container {
+                grid-template-columns: 1fr;
+                gap: 20px
+            }
+
+            .hero-illustration {
+                height: 240px
+            }
+
+            .hero-title {
+                font-size: 40px
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr
+            }
+
+            .benefits {
+                grid-template-columns: 1fr
+            }
+
+            .cta-footer .cta-inner {
+                flex-direction: column;
+                align-items: stretch
+            }
+        }
+
+        /* Accessibility focus */
+        a:focus,
+        button:focus {
+            outline: 3px solid rgba(0, 123, 255, 0.18);
+            outline-offset: 3px
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Announcement -->
+    <div class="announcement" role="region" aria-label="Announcement">
+        New Free Micro-Courses Launched! Earn Industry Certifications from Big Tech Partners – Enroll Today for Free
+        Access!
+    </div>
+
+    <!-- Top Navigation -->
+    <header class="nav" role="banner">
+        <div class="nav-inner">
+            <div class="logo">
+                <!-- Use provided logo image file; replace src with actual path when deploying -->
+                <img src="assets\logos\Codebasics final logo-15.png" alt="Codebasics logo" />
+            </div>
+
+            <nav role="navigation" aria-label="Main Navigation">
+                <ul>
+                    <li><a href="#courses">Courses</a></li>
+                    <li><a href="#resources">Resources</a></li>
+                    <li><a href="#challenges">Data Challenges</a></li>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#hire">Hire Talent</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-cta">
+                <button class="btn btn-outline" aria-label="Login">Login</button>
+                <button class="btn btn-primary" aria-label="Register">Register</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-heading">
+        <div class="container">
+            <div>
+                <h1 id="hero-heading" class="hero-title fade-up"><span class="underline">Microcourses</span></h1>
+                <p class="hero-sub fade-up">Get What You Need To Learn AI &amp; Data Science – Free Micro-courses with
+                    Big Tech Certifications.</p>
+                <p class="fade-up" style="color:var(--muted);max-width:720px">Downloadable practical resources that
+                    support your learning — from beginner guides to real-world project templates, all free and
+                    co-branded with partners like Meta, Google, Amazon, Microsoft and OpenAI.</p>
+
+                <div class="stats fade-up" role="list" aria-label="Key stats">
+                    <div class="stat" role="listitem">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden>
+                            <path d="M14 2H6a2 2 0 0 0-2 2v12" stroke="#007BFF" stroke-width="1.4"
+                                stroke-linecap="round" stroke-linejoin="round"></path>
+                            <path d="M20 6v10a2 2 0 0 1-2 2H8" stroke="#007BFF" stroke-width="1.4"
+                                stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                        <div>
+                            <strong>100+</strong>
+                            <div style="font-size:13px;color:var(--muted)">Free Microcourses</div>
+                        </div>
+                    </div>
+
+                    <div class="stat" role="listitem">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden>
+                            <path d="M12 3v12" stroke="#007BFF" stroke-width="1.4" stroke-linecap="round"
+                                stroke-linejoin="round"></path>
+                            <path d="M20.39 18.39A6 6 0 0 0 18 7h-1" stroke="#007BFF" stroke-width="1.4"
+                                stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                        <div>
+                            <strong>2M+</strong>
+                            <div style="font-size:13px;color:var(--muted)">Total Enrollments</div>
+                        </div>
+                    </div>
+
+                    <div class="stat" role="listitem">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden>
+                            <path d="M10 17l-3.5 2 1-4L6 12l4-.5L10 8l2.5 3 4-.5-2 3 1 4L12 17" stroke="#007BFF"
+                                stroke-width="1" stroke-linecap="round" stroke-linejoin="round"></path>
+                        </svg>
+                        <div>
+                            <strong>1.3M+</strong>
+                            <div style="font-size:13px;color:var(--muted)">YouTube Community</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cta-row fade-up">
+                    <button class="btn btn-primary" id="exploreBtn">Explore Microcourses</button>
+                    <a href="#courses" class="btn btn-outline" aria-label="Browse courses">Browse Courses</a>
+                </div>
+            </div>
+
+            <aside class="hero-card fade-up" aria-hidden="true">
+                <div class="hero-illustration">
+                    <!-- Placeholder illustration; replace with high-quality optimized SVG/PNG/JPEG (<=100KB) -->
+                    <img src="assets\resource-hero-section.avif" alt="Cheerful learner with laptop"
+                        style="width:320px;filter:drop-shadow(0 10px 30px rgba(0,0,0,0.08))" />
+                </div>
+                <div style="display:flex;gap:12px;align-items:center;justify-content:center;margin-top:8px">
+                    <div style="text-align:center">
+                        <div style="font-weight:800">Join 2M+ learners</div>
+                        <div style="color:var(--muted);font-size:14px">Short, practical microcourses — learn fast, apply
+                            sooner.</div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" aria-labelledby="courses-heading">
+        <div class="section-head">
+            <h2 id="courses-heading">Explore Our Featured Free Microcourses</h2>
+            <p style="color:var(--muted);max-width:820px;margin:12px auto 0">Industry-aligned, project-based
+                microcourses co-designed with Meta, Google, LangGraph, Neo4j and more. Each course is 1-2 weeks long and
+                ends with a free co-branded certification.</p>
+        </div>
+
+        <div class="grid courses-grid container"
+            style="max-width:var(--max-width);margin:0 auto;padding:0 var(--container-padding)">
+
+            <!-- Course Card 1 -->
+            <article class="course-card fade-up" tabindex="0" aria-labelledby="c1-title">
+                <div class="course-thumb" aria-hidden="true">
+                    <img src="assets\projects\llama_proj.png" alt="Generative AI course thumbnail" />
+                    <div class="play" aria-hidden>▶</div>
+                </div>
+                <div class="course-body">
+                    <div class="course-title" id="c1-title"> <a href="courses/generative-ai.html">Generative AI
+                            Microcourse with Meta</a></div>
+                    <div class="meta">
+                        <div class="stars">★ 4.8</div>
+                        <div>• 2.1k reviews • 12k enrolled</div>
+                    </div>
+                    <p style="color:var(--muted);margin-top:8px">Learn prompt engineering, ethical considerations, and
+                        creative applications using Llama and Meta tools. Project-based and co-branded certification
+                        from Meta.</p>
+                    <div class="partner-logos" aria-hidden>
+                        <img src="assets\logos\meta.png" alt="Meta logo" style="height:24px;object-fit:contain">
+                    </div>
+                    <div class="enroll"><a href="courses/generative-ai.html"><button class="btn btn-primary"
+                                aria-label="Enroll in Generative AI course">Enroll for Free</button></a></div>
+                </div>
+            </article>
+
+            <!-- Course Card 2 -->
+            <article class="course-card fade-up" tabindex="0" aria-labelledby="c2-title">
+                <div class="course-thumb">
+                    <img src="assets\projects\rag.png" alt="Graph RAG course thumbnail" />
+                    <div class="play">▶</div>
+                </div>
+                <div class="course-body">
+                    <div class="course-title" id="c2-title"><a href="courses/graph-rag.html">Build Graph RAG with
+                            Neo4j</a></div>
+                    <div class="meta">
+                        <div class="stars">★ 4.7</div>
+                        <div>• 1.5k reviews • 8.2k enrolled</div>
+                    </div>
+                    <p style="color:var(--muted);margin-top:8px">Automate the construction of knowledge graphs and
+                        retrieval-augmented generation using Neo4j. Hands-on project: build a QA system with a graph
+                        backend.</p>
+                    <div class="partner-logos">
+                        <img src="assets\logos\neo4j.png" alt="Neo4j logo" style="height:24px;object-fit:contain">
+                    </div>
+                    <div class="enroll"><a href="courses/graph-rag.html"><button class="btn btn-primary">Enroll for
+                                Free</button></a></div>
+                </div>
+            </article>
+
+            <!-- Course Card 3 -->
+            <article class="course-card fade-up" tabindex="0" aria-labelledby="c3-title">
+                <div class="course-thumb">
+                    <img src="assets\projects\langgraph.png" alt="Agentic AI course thumbnail" />
+                    <div class="play">▶</div>
+                </div>
+                <div class="course-body">
+                    <div class="course-title" id="c3-title"><a href="courses/agentic-ai.html">Agentic AI Projects with
+                            LangGraph</a></div>
+                    <div class="meta">
+                        <div class="stars">★ 4.9</div>
+                        <div>• 900 reviews • 6.4k enrolled</div>
+                    </div>
+                    <p style="color:var(--muted);margin-top:8px">Build, orchestrate, and evaluate agent workflows using
+                        LangGraph. Project-based learning with free LangGraph co-branded certification.</p>
+                    <div class="partner-logos">
+                        <img src="assets\logos\langgraph.png" alt="LangGraph logo"
+                            style="height:24px;object-fit:contain">
+                    </div>
+                    <div class="enroll"><a href="courses/agentic-ai.html"><button class="btn btn-primary">Enroll for
+                                Free</button></a></div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section aria-labelledby="benefits-heading">
+        <div class="section-head">
+            <h2 id="benefits-heading">Why Choose Codebasics Microcourses?</h2>
+            <p style="color:var(--muted);max-width:820px;margin:12px auto 0">Short, expert-led, and industry-aligned
+                microcourses designed to get you job-ready quickly. Certifications are co-branded with our partners to
+                boost credibility.</p>
+        </div>
+
+        <div class="benefits container"
+            style="max-width:var(--max-width);margin:0 auto;padding:0 var(--container-padding)">
+            <div class="benefit fade-up">
+                <div style="font-size:20px;font-weight:800">Free Big Tech Certifications</div>
+                <p style="color:var(--muted);margin-top:8px">Receive verifiable co-branded certificates from partnered
+                    companies upon successful completion.</p>
+            </div>
+
+            <div class="benefit fade-up">
+                <div style="font-size:20px;font-weight:800">Flexible Microcourse Format</div>
+                <p style="color:var(--muted);margin-top:8px">1-2 weeks of focused learning, self-paced videos, and
+                    project work for real outcomes.</p>
+            </div>
+
+            <div class="benefit fade-up">
+                <div style="font-size:20px;font-weight:800">Hands-On Projects & Challenges</div>
+                <p style="color:var(--muted);margin-top:8px">Complete real-world projects that you can showcase on your
+                    resume and GitHub.</p>
+            </div>
+
+            <div class="benefit fade-up">
+                <div style="font-size:20px;font-weight:800">Community Support & Mentorship</div>
+                <p style="color:var(--muted);margin-top:8px">Active communities on YouTube and WhatsApp; mentors from
+                    partner companies help guide you.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" aria-labelledby="testimonials-heading">
+        <div class="section-head">
+            <h2 id="testimonials-heading">What Learners Say</h2>
+            <p style="color:var(--muted);max-width:820px;margin:12px auto 0">Stories from learners who used our free
+                microcourses to level up careers and land interviews at top companies.</p>
+        </div>
+
+        <div class="container" style="max-width:var(--max-width);margin:0 auto;padding:0 var(--container-padding)">
+            <div class="testimonials">
+                <div class="testimonial fade-up">
+                    <div style="display:flex;gap:12px;align-items:center">
+                        <img src="https://via.placeholder.com/64" alt="Jane Doe" style="border-radius:50%">
+                        <div>
+                            <div style="font-weight:800">Jane Doe</div>
+                            <div style="color:var(--muted);font-size:13px">Data Scientist • Hired at Google</div>
+                        </div>
+                    </div>
+                    <p style="margin-top:12px;color:var(--muted)">"Earned my Meta certification for free and it opened
+                        doors — I got interviews and eventually landed a role at Google. The projects were practical and
+                        interview-relevant."</p>
+                </div>
+
+                <div class="testimonial fade-up">
+                    <div style="display:flex;gap:12px;align-items:center">
+                        <img src="https://via.placeholder.com/64" alt="Arjun Patel" style="border-radius:50%">
+                        <div>
+                            <div style="font-weight:800">Arjun Patel</div>
+                            <div style="color:var(--muted);font-size:13px">ML Engineer • Freelance Consultant</div>
+                        </div>
+                    </div>
+                    <p style="margin-top:12px;color:var(--muted)">"The LangGraph microcourse helped me build agentic
+                        workflows I use in production. Mentor feedback was invaluable and certification boosted my
+                        credibility."</p>
+                </div>
+
+                <div class="testimonial fade-up">
+                    <div style="display:flex;gap:12px;align-items:center">
+                        <img src="https://via.placeholder.com/64" alt="Priya Singh" style="border-radius:50%">
+                        <div>
+                            <div style="font-weight:800">Priya Singh</div>
+                            <div style="color:var(--muted);font-size:13px">Data Analyst • Startup</div>
+                        </div>
+                    </div>
+                    <p style="margin-top:12px;color:var(--muted)">"Short, focused, and free — the cloud ML labs helped
+                        me build deployable models quickly. Employers noticed the certification on my resume."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Footer -->
+    <section class="cta-footer" aria-labelledby="ready-heading">
+        <div class="cta-inner">
+            <div>
+                <h3 id="ready-heading" style="margin:0;font-size:28px;font-weight:800">Ready to Level Up for Free? Join
+                    Codebasics Today!</h3>
+                <p style="margin:8px 0;color:var(--muted)">Short microcourses, big outcomes — join a community of
+                    learners and earn co-branded certificates.</p>
+            </div>
+
+            <form style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;min-width:320px"
+                aria-label="Join newsletter">
+                <label for="email" class="visually-hidden">Email</label>
+                <input id="email" type="email" placeholder="Enter your email" required
+                    style="padding:12px;border-radius:12px;border:1px solid rgba(15,23,42,0.06);min-width:220px">
+                <button class="btn btn-primary" type="submit">Get Free Access</button>
+                <div style="width:100%;font-size:13px;color:var(--muted);margin-top:6px">We respect your privacy. No
+                    spam — ever.</div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site">
+        <div class="footer-inner">
+            <div>
+                <img src="assets\logos\Codebasics final logo-15.png" alt="Codebasics logo small"
+                    style="width:120px;margin-bottom:8px">
+                <div style="color:var(--muted);font-size:14px">© 2025 Codebasics • All rights reserved</div>
+            </div>
+
+            <div style="display:flex;gap:18px;align-items:center">
+                <nav aria-label="Footer Links"><a href="#">Privacy</a> • <a href="#">Terms</a> • <a
+                        href="#contact">Contact</a></nav>
+                <div style="display:flex;gap:12px;align-items:center">
+                    <a href="#" aria-label="YouTube"><img src="https://via.placeholder.com/24x24?text=YT"
+                            alt="YouTube"></a>
+                    <a href="#" aria-label="LinkedIn"><img src="https://via.placeholder.com/24x24?text=IN"
+                            alt="LinkedIn"></a>
+                    <a href="#" aria-label="X"><img src="https://via.placeholder.com/24x24?text=X" alt="X"></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for CTA
+        document.getElementById('exploreBtn').addEventListener('click', function () {
+            document.getElementById('courses').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        // Fade-in on scroll using IntersectionObserver for performance
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('in-view');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+
+        // Lightweight carousel behaviour for testimonials (mobile friendly)
+        // For a production site use a tested carousel library (accessibility + reduced layout shift)
+        (function () {
+            const t = document.querySelectorAll('#testimonials .testimonial');
+            let i = 0;
+            if (!t.length) return;
+            function show(n) {
+                t.forEach((el, idx) => el.style.display = (idx === n) ? 'block' : 'none');
+            }
+            show(0);
+            setInterval(() => { i = (i + 1) % t.length; show(i); }, 5000);
+        })();
+
+        // Simple client-side image optimization hint: lazy-load remote placeholders
+        document.querySelectorAll('img').forEach(img => {
+            if (!img.getAttribute('loading')) img.setAttribute('loading', 'lazy');
+            // Developers: replace placeholder src with optimized images (<=100KB) and appropriate srcset for responsive sizes
+        });
+
+        // Accessibility helpers
+        (function () {
+            // make badges tabbable for keyboard users
+            document.querySelectorAll('.course-card').forEach(card => {
+                card.addEventListener('keypress', (e) => { if (e.key === 'Enter') card.querySelector('.btn')?.click(); });
+            });
+        })();
+    </script>
+
+</body>
+
+</html>
